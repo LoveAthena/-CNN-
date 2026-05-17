@@ -30,7 +30,7 @@ class LeNet5(nn.Module):
 transform=transforms.Compose([
 	transforms.Resize((32,32)),
 	transforms.ToTensor(),
-	transforms.Normalize((0,5),(0,5))
+	transforms.Normalize((0.5),(0.5))
 ])
 
 trainset=torchvision.datasets.MNIST(root='./data',train=True,download=True,transform=transform)
@@ -40,7 +40,7 @@ testloader=DataLoader(testset,batch_size=100,shuffle=False)
 
 model=LeNet5()
 criterion=nn.CrossEntropyLoss()
-optimzer=optim.Adam(model.parameters(),lr=0.001)
+optimizer=optim.Adam(model.parameters(),lr=0.001)
 
 num_epochs = 10
 for epoch in range(num_epochs):
